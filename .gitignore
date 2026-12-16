@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.env
+.env.*
+*.token
+*.log
+*.zip
+*.ova
+*.vdi
+*.pem
+*.key
+/docs/Microproyecto-2026-2.pdf

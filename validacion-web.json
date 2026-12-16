@@ -1,0 +1,7 @@
+{
+  "hallazgo": "El servicio HTTP de demostración responde en el puerto 2121 de loopback.",
+  "rechazo_conserva_regla": true,
+  "origen_o_sesion_ajenos_rechazados": true,
+  "bloqueo": "Hardening verificado. La regla está instalada y el servicio de prueba dejó de responder.",
+  "restauracion": "Restauración verificada. La regla se retiró y el servicio volvió a responder."
+}

@@ -1,0 +1,25 @@
+{
+  "antes": {
+    "responde": true,
+    "firewall": {
+      "demo_bloqueado": false,
+      "ufw": "Status: inactive"
+    }
+  },
+  "hallazgo_verificado": "El servicio HTTP de demostración responde en el puerto 2121 de loopback.",
+  "codigo_incorrecto_rechazado": true,
+  "bloqueo": {
+    "responde": false,
+    "firewall": {
+      "demo_bloqueado": true,
+      "ufw": "Status: inactive"
+    }
+  },
+  "restauracion": {
+    "responde": true,
+    "firewall": {
+      "demo_bloqueado": false,
+      "ufw": "Status: inactive"
+    }
+  }
+}
