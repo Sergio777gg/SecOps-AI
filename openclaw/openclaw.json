@@ -1,0 +1,38 @@
+{
+  "gateway": {
+    "mode": "local",
+    "bind": "loopback",
+    "port": 18789,
+    "auth": { "mode": "token" },
+    "controlUi": { "enabled": false },
+    "http": { "endpoints": { "chatCompletions": { "enabled": true } } }
+  },
+  "agents": {
+    "defaults": {
+      "workspace": "/opt/secops/workspace",
+      "model": { "primary": "ollama/qwen3.5:2b-q4_K_M" },
+      "maxConcurrent": 1,
+      "thinkingDefault": "off",
+      "skipBootstrap": true
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "ollama": {
+        "baseUrl": "http://127.0.0.1:11434",
+        "apiKey": "ollama-local",
+        "api": "ollama",
+        "models": [{
+          "id": "qwen3.5:2b-q4_K_M",
+          "name": "Qwen3.5 2B Q4",
+          "input": ["text"],
+          "contextWindow": 16384,
+          "maxTokens": 512,
+          "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
+        }]
+      }
+    }
+  },
+  "tools": { "profile": "minimal", "deny": ["*"], "exec": { "mode": "deny" } }
+}
