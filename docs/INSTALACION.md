@@ -59,13 +59,13 @@ Si la VM solo tiene un adaptador de red solo-anfitrión, habilita acceso tempora
    ollama list
    ```
 
-2. En Windows, crea los dos reenvíos de loopback en una sesión SSH. Deja la ventana de PowerShell abierta durante la demostración.
+2. En Windows, crea los dos reenvíos de loopback en una sesión SSH. Mantén la sesión de PowerShell abierta mientras uses el chat.
 
    ```powershell
    ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=20 -L '127.0.0.1:18790:127.0.0.1:18790' -R '127.0.0.1:11434:127.0.0.1:11434' mininet@192.168.56.104
    ```
 
-3. Abre el chat web en Windows y ejecuta `/audit_network`. El [guion de sustentación](ESTUDIO.md#demostración-en-vivo) describe la secuencia de rechazo, bloqueo y restauración. [Chat web local](http://127.0.0.1:18790).
+3. Abre el chat web en Windows y ejecuta `/audit_network`. Consulta los comandos y su alcance en la [documentación de arquitectura](ARQUITECTURA.md#operaciones-del-chat). [Chat web local](http://127.0.0.1:18790).
 
 ## Comprobar el entorno
 
