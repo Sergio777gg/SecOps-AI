@@ -3,7 +3,7 @@
 OpenClaw corre en la VM Ubuntu `192.168.56.104` con Node.js y el usuario de servicio `secops-agent`. Qwen3.5 2B corre en Ollama nativo en Windows. El chat web local usa el túnel SSH y abre en [127.0.0.1:18790](http://127.0.0.1:18790), sin cuenta de mensajería.
 
 - [Instalación y puesta en marcha](docs/INSTALACION.md)
-- [Guía de estudio y sustentación](docs/ESTUDIO.md)
+- [Arquitectura y controles de acceso](docs/ARQUITECTURA.md)
 
 ## Probar el chat web
 
