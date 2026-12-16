@@ -1,0 +1,16 @@
+[Unit]
+Description=Servicio HTTP de prueba para SecOps AI
+After=network.target
+
+[Service]
+User=secops-agent
+ExecStart=/usr/bin/python3 -Bu /opt/secops/secops/servicio_demo.py
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+RestrictAddressFamilies=AF_INET
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

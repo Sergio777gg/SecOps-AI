@@ -1,0 +1,1 @@
+mininet ALL=(root) NOPASSWD: /usr/local/sbin/secops-firewall estado

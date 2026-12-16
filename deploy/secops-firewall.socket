@@ -1,0 +1,14 @@
+[Unit]
+Description=Acceso local a la regla de demostración de SecOps
+
+[Socket]
+ListenStream=/run/secops-firewall.sock
+SocketUser=root
+SocketGroup=secops-firewall
+SocketMode=0660
+Accept=yes
+RemoveOnStop=yes
+MaxConnections=4
+
+[Install]
+WantedBy=sockets.target

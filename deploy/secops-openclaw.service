@@ -1,0 +1,21 @@
+[Unit]
+Description=OpenClaw local para SecOps AI
+After=network.target
+
+[Service]
+User=secops-agent
+Environment=HOME=/var/lib/secops-agent
+Environment=PATH=/opt/secops/runtime/node/bin:/usr/sbin:/usr/bin:/bin
+EnvironmentFile=/etc/secops/gateway.env
+ExecStart=/opt/secops/runtime/openclaw/bin/openclaw gateway run --bind loopback --port 18789
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/secops-agent
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

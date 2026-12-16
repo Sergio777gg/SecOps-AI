@@ -1,0 +1,22 @@
+[Unit]
+Description=Chat web local de SecOps AI
+Wants=secops-openclaw.service secops-demo.service
+Requires=secops-firewall.socket
+After=secops-openclaw.service secops-demo.service secops-firewall.socket
+
+[Service]
+User=secops-web
+WorkingDirectory=/opt/secops
+Environment=PYTHONIOENCODING=utf-8
+EnvironmentFile=/etc/secops/gateway.env
+ExecStart=/usr/bin/python3 -Bu -m secops.web_chat
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

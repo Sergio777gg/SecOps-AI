@@ -1,0 +1,25 @@
+[Unit]
+Description=Canal privado de Telegram para SecOps AI
+Wants=secops-openclaw.service secops-demo.service
+Requires=secops-firewall.socket
+After=network.target secops-openclaw.service secops-demo.service secops-firewall.socket
+ConditionPathExists=/etc/secops/telegram.env
+
+[Service]
+User=secops-telegram
+WorkingDirectory=/opt/secops
+Environment=PYTHONIOENCODING=utf-8
+EnvironmentFile=/etc/secops/gateway.env
+EnvironmentFile=/etc/secops/telegram.env
+StateDirectory=secops-telegram
+ExecStart=/usr/bin/python3 -Bu -m secops.telegram_bridge
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+Restart=on-failure
+RestartSec=8s
+
+[Install]
+WantedBy=multi-user.target
