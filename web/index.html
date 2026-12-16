@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecOps AI · Chat local</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <h1>SecOps AI</h1>
+      <div id="connection" class="connection" role="status">Conectando</div>
+      <nav class="commands" aria-label="Comandos disponibles">
+        <button type="button" class="secondary" data-command="/audit_network">Auditar la VM</button>
+        <button type="button" class="secondary" data-command="/restaurar">Restaurar</button>
+      </nav>
+    </header>
+    <div id="viewport" class="viewport">
+      <div>
+        <p id="welcome">Ejecuta <code>/audit_network</code> para empezar.</p>
+        <div id="messages" class="messages" role="log" aria-live="polite"></div>
+        <section id="proposal" class="proposal" aria-label="Solicitud de aprobación" hidden>
+          <div class="proposal-head"><span>Aprobación requerida</span><span id="expiry"></span></div>
+          <h2 id="proposal-title"></h2>
+          <p id="proposal-detail"></p>
+          <div class="approval-actions">
+            <button id="reject" type="button" class="secondary">Rechazar</button>
+            <button id="approve" type="button" class="primary">Aprobar</button>
+          </div>
+        </section>
+        <p id="processing" class="processing" role="status" hidden></p>
+      </div>
+    </div>
+    <footer class="composer">
+      <form id="chat-form" class="chat-form">
+        <label class="visually-hidden" for="command">Comando de SecOps AI</label>
+        <input id="command" name="command" type="text" maxlength="32" autocomplete="off" spellcheck="false" placeholder="Escribe /audit_network o /restaurar" required>
+        <button class="primary" id="send" type="submit">Enviar</button>
+      </form>
+      <p class="feedback" id="feedback" role="alert" hidden></p>
+    </footer>
+  </main>
+</body>
+</html>
